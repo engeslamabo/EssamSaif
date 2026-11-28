@@ -15,7 +15,7 @@ return [
     "case"=>"Case Studies",
     "bio"=>"About us",
     "Services"=>"Services",
-    "staff"=."Staff",
+    "staff"=>"Staff",
     "Projects"=>"Projects",
     "Satisfied"=>"Satisfied Clients",
     "Consulting"=>"Consulting",
@@ -53,7 +53,33 @@ return [
     'ymail'=>'Your Email Address',
     "message"=>'Tell us about your project or idea',
 	 "jobs"=>"Career",
-"Applying for a job"=>"Applying for a job"
+"Applying for a job"=>"Applying for a job",
+    // Additions & fixes for front.php (English Version)
+'read_more' => 'Read More',
+'clients' => 'Our Clients',
+'quick_links' => 'Quick Links',
+'other_links' => 'Other Links',
+'keep_touch' => 'Keep in Touch',
+'our_location' => 'Our Location',
+'why_choose_us' => 'Why Choose Us',
+'services_subtitle' => 'We deliver integrated consulting solutions designed to elevate operational efficiency and maximize your company’s return on investment.',
+
+// Our Methodology / Process Section
+'process_badge' => 'OUR METHODOLOGY',
+'process_title' => 'How We Drive Your Company Toward Sustainable Growth',
+'step_1_title' => 'Diagnosis & Analysis',
+'step_1_desc' => 'Comprehensive assessment of your current financial and administrative status to identify gaps and opportunities.',
+'step_2_title' => 'Strategy Design',
+'step_2_desc' => 'Building a tailored action plan with measurable, actionable Key Performance Indicators (KPIs).',
+'step_3_title' => 'Execution & Restructuring',
+'step_3_desc' => 'Partnering with your team to implement new systems and streamline operational workflows.',
+'step_4_title' => 'Monitoring & Sustainability',
+'step_4_desc' => 'Conducting periodic performance reviews and ensuring full alignment with corporate governance standards.',
+
+// Call To Action (CTA) Section
+'cta_title' => 'Facing Challenges in Scaling or Restructuring Your Business?',
+'cta_desc' => 'Book an initial consultation session with our experts to evaluate your business status and build a clear roadmap.',
+'cta_btn' => 'Request Your Consultation',
 
 
 ];
