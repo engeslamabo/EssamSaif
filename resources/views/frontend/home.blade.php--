@@ -1,0 +1,245 @@
+@extends('frontend.layout.index')
+@section("content")
+    <section class="header" id="page">
+        <div class="header-carousel owl-carousel owl-theme">
+            @foreach($sliders as $slider)
+                <div class="sec-hero display-table" style="background-image: url({{getfile($slider['image'])}})">
+                    <div class="table-cell">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div class="banner">
+                                        <h1 class="handline">{!! $slider['text'] !!}</h1>
+                                        <a class="btn-1 move-section btn-box" href="{{$slider['url']}}"><span>More -></span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+    <!-- :: Features -->
+    <section class="features">
+        <div class="container">
+            <div class="row all-features-item">
+                <div class="col-lg-4 padding-0">
+                    <div class="features-item one">
+                        <a href='/services/44/Engineering Services'><i class="icon-item ar-icons-factory"></i>
+                        <div class="content-box">
+                            <h4>{{$settings->block1_t}}</h4>
+                            <p>{{$settings->block1_c}}</p>
+                        </div></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 padding-0">
+                    <div class="features-item two active-bg">
+                        <a href='/solutions/2/SECad'><i class="icon-item ar-icons-conveyor"></i>
+                        <div class="content-box">
+                            <h4>{{$settings->block2_t}}</h4>
+                            <p>{{$settings->block2_c}}</p>
+                        </div></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 padding-0">
+                    <div class="features-item three">
+                       <a href='/blogs'> <i class="icon-item ar-icons-architect"></i>
+                        <div class="content-box">
+                            <h4>{{$settings->block3_t}}</h4>
+                            <p>{{$settings->block3_c}}</p>
+                        </div></a>
+                    </div>
+                </div>
+                <div class="col-lg-12 padding-0">
+                    <a class='looking-partner' href='/contact_us'>Looking a solution for your company? <span>Contact Us to Get Your Best Offer</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- :: About US -->
+    <section class="about-us py-100" id="start">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="about-us-img-box">
+                        <div class="img-box" style="background-image: url({{getfile($settings['home_image'])}})"></div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="about-us-text-box">
+                        <div class="sec-title">
+                            <h3>{{$settings->about_title}}</h3>
+                            <p class="sec-explain">{!! $settings->about!!}</p>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-7">
+                            <div class="sec-title">
+                                <h3>{{$settings->about_title2}}</h3>
+                                <p class="providing">{!! $settings->about_sub !!}</p>
+                            </div>
+                                <div class="img-person">
+                                    <img class="img-fluid about-us-person" src="{{getfile($settings['background_image'])}}" alt="About US Person">
+                                    <img class="img-fluid signature" src="{{getfile($settings['request_image'])}}" alt="About US Signature">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 d-flex align-items-center justify-content-between">
+                                <div class="about-us-features-carousel owl-carousel owl-theme">
+                                    <div class="item">
+                                        <i class="ar-icons-computer"></i>
+                                        <h5>Solutions</h5>
+                                        <a class='btn-1 btn-3' href='/solutions/2/SECad'><span>Read More</span></a>
+                                    </div>
+                                    <div class="item">
+                                        <i class="ar-icons-architect"></i>
+                                        <h5>Engineering Services </h5>
+                                        <a class='btn-1 btn-3' href='/services/44/Engineering Services'><span>Read More</span></a>
+                                    </div>
+                                    <div class="item">
+                                        <i class="ar-icons-check-list"></i>
+                                        <h5>Blogs</h5>
+                                        <a class='btn-1 btn-3' href='/blogs'><span>Read More</span></a>
+                                    </div>
+                                    <div class="item">
+                                        <i class="ar-icons-plan-1"></i>
+                                        <h5>Solutions</h5>
+                                        <a class='btn-1 btn-3' href='/solutions/2/SECad'><span>Read More</span></a>
+                                    </div>
+                                    <div class="item">
+                                        <i class="ar-icons-architect"></i>
+                                        <h5>Engineering Services</h5>
+                                        <a class='btn-1 btn-3' href='/services/44/Engineering Services'><span>Read More</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- :: Services -->
+    <section class="services home-2">
+        <div class="bg-section" style="background-image: url({{getfile($settings['story_image'])}});">
+            <div class="overlay overlay-2"></div>
+        </div>
+        <div class="container">
+            <div class="sec-title home-2">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <h3>{{$settings->wwh}} </h3>
+                    </div>
+                    <div class="col-lg-5 d-flex align-items-center">
+                        <p class="sec-explain">{{$settings->wwhc}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="services-carousel owl-carousel owl-theme">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- :: Provide -->
+    <section class="provide home-2">
+        <div class="bg-section" style="background-image: url({{getfile($settings['factory_image'])}});">
+            <div class="overlay overlay-3"></div>
+        </div>
+        <div class="container">
+            <div class="sec-title home-2">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <h3>{{$settings->wwc}} </h3>
+                    </div>
+                    <div class="col-lg-5 d-flex align-items-center">
+                        <p class="sec-explain">{{$settings->wwcc}} </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- :: Qoute Box -->
+
+        </div>
+    </section>
+
+
+    <!-- blog -->
+    <section class="blog py-100-20">
+        <div class="container">
+            <div class="sec-title home-3">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <h3>Latest Blog</h3>
+                        <h2></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                @foreach($blogs as $blog)
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-item">
+                        <div class="img-box">
+                            <a class='open-post' href='{{route('show_blog',[$blog['id'],\Illuminate\Support\Str::slug($blog['title'])])}}'>
+                                <img class="img-fluid" src="{{getfile($blog['image'])}}" alt="{{$blog->title}}">
+                            </a>
+                        </div>
+                        <div class="text-box">
+                            <a class='title-blog' href='{{route('show_blog',[$blog['id'],\Illuminate\Support\Str::slug($blog['title'])])}}'>
+                                <h5>{{$blog->title}}</h5>
+                            </a>
+                            <p>{!!mb_substr(strip_tags($blog['description']),0,100) !!}</p>
+                            <a class='btn-1 btn-3 link' href='{{route('show_blog',[$blog['id'],\Illuminate\Support\Str::slug($blog['title'])])}}'><span>Read More</span></a>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <!-- CTA -->
+    <section class="provide-2 py-100">
+        <div class="bg-section">
+            <div class="overlay overlay-2"></div>
+        </div>
+        <div class="container">
+            <!-- :: Get Update -->
+            <div class="get-update">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <h5>{{$settings->request_title }}</h5>
+                    </div>
+                    <div class="col-lg-4 d-flex justify-content-center align-items-center">
+                        <div class="phone">
+                            <a href="tel:{{$settings->sales}}" class="pulse">
+                                <i class="ar-icons-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 d-flex align-items-center justify-content-between">
+                        <div>
+                            <a class="phone-mail" href="tel:{{$settings->sales}}">{{$settings->sales}}</a>
+                            <a class="phone-mail" href="mailto:support@Gazolin.com">{{$settings->email}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- :: Sponsors -->
+    <div class="sponsors">
+        <div class="container">
+            <div class="sponsors-carousel owl-carousel owl-theme">
+                @foreach($prteners as $partener)
+                <div class="sponsors-box-item">
+                    <img class="img-fluid" src="{{getfile($partener['image'])}}" alt="01 Sponsors">
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+@endsection
+
+
+
