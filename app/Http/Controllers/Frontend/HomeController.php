@@ -388,5 +388,28 @@ return back();
          return back();
 
      }
+    
+    public function case_studies()
+    {
+        $caseStudies = \App\Models\CaseStudy::latest()->get();
+        $title = app()->getLocale() == 'ar' ? 'دراسات الحالة' : 'Case Studies';
+        return view('frontend.case_studies', compact('caseStudies', 'title'));
+    }
+
+    public function case_study_details($id = null)
+    {
+        if ($id) {
+            $realId = is_numeric($id) ? $id : decrypt($id);
+            $case = \App\Models\CaseStudy::findOrFail($realId);
+        } else {
+            $case = \App\Models\CaseStudy::latest()->first();
+            if (!$case) {
+                return redirect()->route('case_studies');
+            }
+        }
+
+        $title = $case->title;
+        return view('frontend.case_study_details', compact('case', 'title'));
+    }
 
 }

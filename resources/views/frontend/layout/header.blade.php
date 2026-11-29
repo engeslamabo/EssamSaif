@@ -110,11 +110,20 @@
                         <li class="item-level-1 "><a href="/" class="link-level-1 {{in_array(\Request::route()->getName(),["home"])?"color-active":""}}">{{__('front.home')}}</a></li>
                         <li class="item-level-1"><a href="/bio" class="link-level-1 {{in_array(\Request::route()->getName(),["about"])?"color-active":""}}">{{__('front.bio')}}</a></li>
                         <li class="item-level-1 "><a href="/solutions/2/Services" class="link-level-1 {{in_array(\Request::route()->getName(),["ourproduct"])?"color-active":""}}">{{__('front.Services')}}</a></li>
-                        <li class="item-level-1 "><a href="#" class="link-level-1">{{__('front.case')}}</a></li>
+                        <li class="item-level-1">
+                            <a href="{{ route('case_studies') }}" class="link-level-1 {{ in_array(\Request::route()->getName(), ['case_studies', 'case_studies.show']) ? 'color-active' : '' }}">
+                                {{ __('front.case') }}
+                            </a>
+                        </li>
                         <li class="item-level-1 "><a href="#" class="link-level-1">{{__('front.clients')}}</a></li>
                         <li class="item-level-1 "><a href="#" class="link-level-1">{{__('front.Carrer')}}</a></li>
                         <li class="item-level-1 "><a href="{{route('all_blog')}}" class="link-level-1 {{in_array(\Request::route()->getName(),["all_blog"])?"color-active":""}}">{{__('front.blog')}}</a></li>
-                        <li class="item-level-1"><a class='link-level-1 {{in_array(\Request::route()->getName(),["contact_us"])?"color-active":""}}' href='{{route('contact_us')}}'>{{__('front.contact_us')}}</a></li>
+                        <li class="item-level-1">
+                            <a href="{{ route('contact_us') }}" class="link-level-1 {{ in_array(\Request::route()->getName(), ['contact_us']) ? 'color-active' : '' }}">
+                                {{ __('front.contact_us') }}
+                            </a>
+                        </li>
+                        <li></li>
                     </ul>
                 </div>
             </div>

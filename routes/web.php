@@ -49,10 +49,14 @@ Route::group(['namespace'=>'Frontend'],function() {
     Route::post('new_request', "HomeController@new_request")->name("new_request");
     Route::get('search', "HomeController@search")->name("search");
     Route::get('search_blog/{tag}', "HomeController@search_blog")->name("search_blog");
-	   Route::post('save_subscribe', "HomeController@save_subscribe")->name("save_subscribe");
-  Route::get("all_jobs","HomeController@all_jobs")->name("all_jobs");
-     Route::get("show_jobs/{id}/{slug?}","HomeController@show_jobs")->name("show_jobs");
+    Route::post('save_subscribe', "HomeController@save_subscribe")->name("save_subscribe");
+    Route::get("all_jobs","HomeController@all_jobs")->name("all_jobs");
+    Route::get("show_jobs/{id}/{slug?}","HomeController@show_jobs")->name("show_jobs");
     Route::post('save_job', "HomeController@save_job")->name("save_job");
+    // صفحة عرض كل دراسات الحالة
+    Route::get('/case-studies', 'HomeController@case_studies')->name('case_studies');
+    // صفحة تفاصيل دراسة الحالة الواحدة
+    Route::get('/case-studies/details/{id?}', 'HomeController@case_study_details')->name('case_studies.show');
 });
 Route::get('404',
 function (){

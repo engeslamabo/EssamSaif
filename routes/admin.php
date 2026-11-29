@@ -51,6 +51,7 @@ Route::group(['middleware'=>'auth','namespace'=>'Backend','prefix'=>'dashboard']
         Route::resource('projects','ProjectController');
         Route::resource('blogcomments','BlogComentComent');
         Route::resource('blogs','BlogController');
+        Route::resource('casestudies', 'CaseStudyController');
         Route::resource('projectcomments','CommentController');
         Route::resource('testimonials','TestimonialController');
         Route::resource('messages','MessageController');

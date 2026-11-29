@@ -79,6 +79,12 @@ $url=Url()->current();
                         </a>
                     </li>
                     <li class="nav-item ">
+    <a href="{{ route('casestudies.index') }}" class="nav-link @if(preg_match('/casestudies/i', $url)) active @endif">
+        <i class="far fa-circle nav-icon"></i>
+        <p>دراسات الحالة</p>
+    </a>
+</li>
+                    <li class="nav-item ">
                         <a href="{{route('productoptions.index')}}" class="nav-link @if(preg_match('/productoptions/i',$url)) active @endif">
                             <i class="far fa-circle nav-icon"></i>
                             <p> اضافات المنتجات (Tabs)</p>

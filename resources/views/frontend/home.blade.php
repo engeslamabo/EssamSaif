@@ -4,7 +4,143 @@
         $isAr = app()->getLocale() == 'ar';
         $dirStyle = $isAr ? 'direction: rtl; text-align: right;' : '';
     @endphp
-
+<!-- :: Why Choose Us (Modern Executive Design) -->
+<style>
+    .why-choose-pro {
+        background-color: #f8f9fb;
+        padding: 95px 0;
+        position: relative;
+    }
+    .why-choose-header {
+        margin-bottom: 55px;
+    }
+    .why-choose-badge {
+        display: inline-block;
+        color: #b5945b;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .why-choose-title {
+        color: #1a2234;
+        font-weight: 700;
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+    .why-choose-subtitle {
+        color: #667085;
+        font-size: 16px;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+    .why-card-executive {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 32px 26px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #eaecf0;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.04);
+        transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .why-card-executive::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #1a2234 0%, #b5945b 100%);
+        transform: scaleX(0);
+        transform-origin: {{ $isAr ? 'right' : 'left' }};
+        transition: transform 0.35s ease;
+    }
+    .why-card-executive:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(26, 34, 52, 0.10);
+        border-color: rgba(181, 148, 91, 0.4);
+    }
+    .why-card-executive:hover::before {
+        transform: scaleX(1);
+    }
+    .why-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+    }
+    .why-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: #f8f6f2;
+        border: 1px solid rgba(181, 148, 91, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        transition: all 0.35s ease;
+    }
+    .why-card-executive:hover .why-icon-wrapper {
+        background: #1a2234;
+        border-color: #1a2234;
+    }
+    .why-icon-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .why-step-number {
+        font-size: 32px;
+        font-weight: 800;
+        color: #f2f4f7;
+        line-height: 1;
+        user-select: none;
+        transition: color 0.35s ease;
+    }
+    .why-card-executive:hover .why-step-number {
+        color: rgba(181, 148, 91, 0.25);
+    }
+    .why-card-title {
+        color: #1a2234;
+        font-weight: 700;
+        font-size: 19px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+    .why-card-desc {
+        color: #475467;
+        font-size: 14.5px;
+        line-height: 1.75;
+        margin-bottom: 22px;
+    }
+    .why-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #b5945b;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none !important;
+        transition: all 0.25s ease;
+    }
+    .why-card-link i {
+        font-size: 12px;
+        transition: transform 0.25s ease;
+    }
+    .why-card-executive:hover .why-card-link {
+        color: #1a2234;
+    }
+    .why-card-executive:hover .why-card-link i {
+        transform: translateX({{ $isAr ? '-5px' : '5px' }});
+    }
+</style>
     <!-- :: Hero / Provide Section -->
     <section class="provide-3 py-100" id="page" style="{{ $dirStyle }}">
         <div class="bg-section-2">
@@ -124,35 +260,52 @@
     </section>
 
     <!-- :: Why Choose Us -->
-    <section class="services home-2 home-3 py-100-70" style="{{ $dirStyle }}">
-        <div class="container">
-            <div class="sec-title home-2">
-                <div class="row">
-                    <div class="col-lg-5">
-                        <h3>{{ $isAr ? 'لماذا تختارنا' : 'Why Choose Us' }}</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                @foreach($why as $item)
-                    <div class="col-md-6 col-lg-4 {{ $loop->count == 4 && $loop->last ? 'offset-lg-4' : '' }}">
-                        <div class="item-box">
-                            <span></span>
-                            <i><img style="width: 5rem;" src="{{ getfile($item['image']) }}" alt="{{ $item->title }}"></i>
-                            <div class="content-box">
-                                <h4>{{ $item->title }}</h4>
-                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($item->description), 100) }}</p>
-                                <a class="more" href="{{ route('show_products', [$item['id'], \Illuminate\Support\Str::slug($item['title'])]) }}">
-                                    {{ __('front.read_more') }}
-                                </a>
+    <section class="why-choose-pro" style="{{ $dirStyle }}">
+    <div class="container">
+        <div class="why-choose-header text-center">
+            <span class="why-choose-badge">
+                {{ $isAr ? 'قيمتنا المضافة' : 'OUR COMPETITIVE EDGE' }}
+            </span>
+            <h2 class="why-choose-title">
+                {{ $isAr ? 'لماذا يختار القادة عصام سيف للاستشارات؟' : 'Why Leaders Choose Us' }}
+            </h2>
+            <p class="why-choose-subtitle">
+                {{ $isAr
+                    ? 'نجمع بين الرؤية الاستراتيجية العميقة والخبرة التنفيذية لضمان تحقيق نتائج ملموسة ومستدامة لشركتك.'
+                    : 'We combine deep strategic insight with hands-on executive expertise to deliver measurable, sustainable results for your organization.' }}
+            </p>
+        </div>
+
+        <div class="row">
+            @foreach($why as $index => $item)
+                <div class="col-md-6 {{ count($why) == 4 ? 'col-lg-3' : 'col-lg-4' }} mb-4">
+                    <div class="why-card-executive">
+                        <div>
+                            <div class="why-card-top">
+                                <div class="why-icon-wrapper">
+                                    <img src="{{ getfile($item['image']) }}" alt="{{ $item->title }}">
+                                </div>
+                                <span class="why-step-number">0{{ $index + 1 }}</span>
                             </div>
+
+                            <h4 class="why-card-title">{{ $item->title }}</h4>
+                            <p class="why-card-desc">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($item->description), 115) }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <a class="why-card-link" href="{{ route('show_products', [$item['id'], \Illuminate\Support\Str::slug($item['title'])]) }}">
+                                <span>{{ __('front.read_more') }}</span>
+                                <i class="fas fa-arrow-{{ $isAr ? 'left' : 'right' }}"></i>
+                            </a>
                         </div>
                     </div>
-                @endforeach
-            </div>
+                </div>
+            @endforeach
         </div>
-    </section>
-
+    </div>
+</section>
     <!-- :: How It Works -->
     <section class="how-it-work py-100-70" style="{{ $dirStyle }}">
         <div class="container">

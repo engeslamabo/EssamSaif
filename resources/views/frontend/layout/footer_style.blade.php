@@ -222,4 +222,70 @@
 $('.owl-dot').html(' ')
 
 </script>
+@section('js')
+<script>
+    $(document).ready(function () {
+        var isRtl = $('html').attr('dir') === 'rtl';
+
+        if (isRtl) {
+            // 1. إعادة تهيئة سلايدر الشركاء
+            if ($('.sponsors-carousel').length) {
+                $('.sponsors-carousel').trigger('destroy.owl.carousel').removeClass('owl-loaded');
+                $('.sponsors-carousel').find('.owl-stage-outer').children().unwrap();
+                $('.sponsors-carousel').owlCarousel({
+                    rtl: true,
+                    loop: true,
+                    margin: 30,
+                    nav: false,
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 3000,
+                    responsive: {
+                        0: { items: 2 },
+                        600: { items: 3 },
+                        1000: { items: 5 }
+                    }
+                });
+            }
+
+            // 2. إعادة تهيئة سلايدر الخدمات
+            if ($('.services-carousel').length) {
+                $('.services-carousel').trigger('destroy.owl.carousel').removeClass('owl-loaded');
+                $('.services-carousel').find('.owl-stage-outer').children().unwrap();
+                $('.services-carousel').owlCarousel({
+                    rtl: true,
+                    loop: true,
+                    margin: 30,
+                    nav: true,
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 4000,
+                    navText: ["<i class='fas fa-angle-right'></i>", "<i class='fas fa-angle-left'></i>"],
+                    responsive: {
+                        0: { items: 1 },
+                        768: { items: 2 },
+                        992: { items: 3 }
+                    }
+                });
+            }
+
+            // 3. إعادة تهيئة سلايدر آراء العملاء
+            if ($('.testimonial-carousel').length) {
+                $('.testimonial-carousel').trigger('destroy.owl.carousel').removeClass('owl-loaded');
+                $('.testimonial-carousel').find('.owl-stage-outer').children().unwrap();
+                $('.testimonial-carousel').owlCarousel({
+                    rtl: true,
+                    loop: true,
+                    margin: 30,
+                    nav: false,
+                    dots: true,
+                    autoplay: true,
+                    autoplayTimeout: 5000,
+                    items: 1
+                });
+            }
+        }
+    });
+</script>
+@endsection
 </body>
