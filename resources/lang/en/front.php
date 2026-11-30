@@ -54,6 +54,7 @@ return [
     "message"=>'Tell us about your project or idea',
 	 "jobs"=>"Career",
 "Applying for a job"=>"Applying for a job",
+    'industries' => 'Industries',
     // Additions & fixes for front.php (English Version)
 'read_more' => 'Read More',
 'clients' => 'Our Clients',

@@ -75,15 +75,21 @@ $url=Url()->current();
                     <li class="nav-item ">
                         <a href="{{route('products.index')}}" class="nav-link @if(preg_match('/products/i',$url)) active @endif">
                             <i class="far fa-circle nav-icon"></i>
-                            <p>الخدمات / المنتجات</p>
+                            <p>الخدمات </p>
                         </a>
                     </li>
                     <li class="nav-item ">
-    <a href="{{ route('casestudies.index') }}" class="nav-link @if(preg_match('/casestudies/i', $url)) active @endif">
-        <i class="far fa-circle nav-icon"></i>
-        <p>دراسات الحالة</p>
-    </a>
-</li>
+                        <a href="{{ route('casestudies.index') }}" class="nav-link @if(preg_match('/casestudies/i', $url)) active @endif">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>دراسات الحالة</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('industries.index') }}" class="nav-link @if(preg_match('/industries/i', $url)) active @endif">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>القطاعات</p>
+                        </a>
+                    </li>
                     <li class="nav-item ">
                         <a href="{{route('productoptions.index')}}" class="nav-link @if(preg_match('/productoptions/i',$url)) active @endif">
                             <i class="far fa-circle nav-icon"></i>

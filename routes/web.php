@@ -57,6 +57,8 @@ Route::group(['namespace'=>'Frontend'],function() {
     Route::get('/case-studies', 'HomeController@case_studies')->name('case_studies');
     // صفحة تفاصيل دراسة الحالة الواحدة
     Route::get('/case-studies/details/{id?}', 'HomeController@case_study_details')->name('case_studies.show');
+    Route::get('/industries', 'HomeController@industries')->name('industries');
+    Route::get('/industries/details/{id}', 'HomeController@industry_details')->name('industry_details');
 });
 Route::get('404',
 function (){

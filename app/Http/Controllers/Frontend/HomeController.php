@@ -119,22 +119,41 @@ class HomeController extends Controller
 			$title="Blogs";
             return view("frontend.all_blog",compact('blogs', 'title'));
         }
-        public function all_jobs(){
-            $rows=Job::latest()->get();
-			$title="All Jobs";
-            return view("frontend.all_jobs",compact('rows', 'title'));
+    
+        public function industries()
+        {
+            $industries = \App\Models\Industry::orderBy('sort_order', 'asc')->latest()->get();
+            $title = app()->getLocale() == 'ar' ? 'القطاعات' : 'Industries';
+            return view('frontend.industries', compact('industries', 'title'));
+        }
+
+        public function industry_details($id)
+        {
+            $realId = is_numeric($id) ? $id : decrypt($id);
+            $industry = \App\Models\Industry::findOrFail($realId);
+            $relatedIndustries = \App\Models\Industry::where('id', '!=', $industry->id)->take(5)->get();
+            $title = $industry->title;
+            return view('frontend.industry_details', compact('industry', 'relatedIndustries', 'title'));
+        }
+        public function all_jobs()
+        {
+            $rows = Job::latest()->get();
+            $title = app()->getLocale() == 'ar' ? 'الوظائف والفرص المهنية' : 'Careers';
+            return view('frontend.all_jobs', compact('rows', 'title'));
+        }
+
+        public function show_jobs($id, $slug = null)
+        {
+            $row = Job::findOrFail($id);
+            $title = $row->title;
+            return view('frontend.show_job', compact('row', 'title'));
         }
         public function search_blog($tag){
         	$row_id=BlogTage::where("tag",$tag)->get()->pluck("blog_id")->toarray();
             $blogs=Blog::wherein("id",$row_id)->get();
             return view("frontend.all_blog",compact('blogs'));
         }
-        public function show_jobs($id,$slug){
-
-            $row=Job::where("id",$id)->first();
-
-            return view("frontend.show_job",compact('row'));
-        }
+        
     public function save_img($filles,$path,$name=null){
         $type = array(
             "jpg"=>"image",

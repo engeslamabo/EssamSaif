@@ -1,77 +1,51 @@
 @extends('layouts.index')
 @section('content')
     <div class="content-wrapper">
-        <!-- Content Header (Page header) -->
         <div class="content-header">
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">اضافات المنتجات</h1>
-                    </div><!-- /.col -->
+                        <h1 class="m-0">القطاعات (Industries)</h1>
+                    </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{route('dashboard')}}">الرئيسية</a></li>
-                            <li class="breadcrumb-item active">اضافات المنتجات</li>
+                            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">الرئيسية</a></li>
+                            <li class="breadcrumb-item active">القطاعات</li>
                         </ol>
-                    </div><!-- /.col -->
-                </div><!-- /.row -->
-            </div><!-- /.container-fluid -->
+                    </div>
+                </div>
+            </div>
         </div>
-        <!-- /.content-header -->
 
-        <!-- Main content -->
         <section class="content">
             <div class="container-fluid">
-
                 <div class="card-header">
-                    <a href="{{route($route_pref.'.create')}}" class="btn btn-primary"><i class="fas fa-plus"></i> اضافة </a>
+                    <a href="{{ route($route_pref.'.create') }}" class="btn btn-primary"><i class="fas fa-plus"></i> إضافة قطاع</a>
                 </div>
 
                 <div class="card-body">
                     <table id="example1" class="table datatable table-bordered table-striped">
                         <thead>
-                        <tr>
-                            <th>الصورة</th>
-
-                            <th>الاسم</th>
-                            <th>
-                                القيمة
-                            </th>
-                            <th>المنتج</th>
-                            <th>التحكم</th>
-
-                        </tr>
+                            <tr>
+                                <th>الأيقونة</th>
+                                <th>اسم القطاع</th>
+                                <th>الترتيب</th>
+                                <th>التحكم</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        @foreach($rows as $row)
-                            <tr>
-
-                                <td>
-                                    <img width="100px" src="{{getfile($row['image'])}}">
-                                </td>
-                                <td>
-                                    {{$row['title']??''}}
-                                </td>
-                                <td>
-                                    {{$row['value']??''}}
-                                </td>
-                                <td>
-                                    {{$row['products']['title']??'--'}}
-                                </td>
-                                <td>
-                                    @include("include.buttons")
-                                </td>
-                            </tr>
-
-
-                        @endforeach
+                            @foreach($rows as $row)
+                                <tr>
+                                    <td><i class="{{ $row->icon }} fa-lg"></i></td>
+                                    <td>{{ $row->title ?? '' }}</td>
+                                    <td>{{ $row->sort_order }}</td>
+                                    <td>@include("include.buttons")</td>
+                                </tr>
+                            @endforeach
                         </tbody>
-
                     </table>
                 </div>
             </div>
         </section>
-
     </div>
 @endsection
-

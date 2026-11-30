@@ -28,6 +28,7 @@ return [
     "vision"=>"رؤيتنا",
     "mission"=>"مهمتنا",
     "goal"=>"هدفنا",
+    'industries' => 'القطاعات',
     "meet_the_team"=>"تعرف علينا",
     "our_team"=>'فريق العمل',
     "partners"=>"شركائنا",

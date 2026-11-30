@@ -115,8 +115,16 @@
                                 {{ __('front.case') }}
                             </a>
                         </li>
-                        <li class="item-level-1 "><a href="#" class="link-level-1">{{__('front.clients')}}</a></li>
-                        <li class="item-level-1 "><a href="#" class="link-level-1">{{__('front.Carrer')}}</a></li>
+                        <li class="item-level-1">
+                            <a href="{{ route('industries') }}" class="link-level-1 {{ in_array(\Request::route()->getName(), ['industries', 'industries.show']) ? 'color-active' : '' }}">
+                                {{ __('front.industries') }}
+                            </a>
+                        </li>
+                        <li class="item-level-1">
+                            <a href="{{ route('all_jobs') }}" class="link-level-1 {{ in_array(\Request::route()->getName(), ['all_jobs', 'show_jobs']) ? 'color-active' : '' }}">
+                                {{ __('front.Carrer') }}
+                            </a>
+                        </li>
                         <li class="item-level-1 "><a href="{{route('all_blog')}}" class="link-level-1 {{in_array(\Request::route()->getName(),["all_blog"])?"color-active":""}}">{{__('front.blog')}}</a></li>
                         <li class="item-level-1">
                             <a href="{{ route('contact_us') }}" class="link-level-1 {{ in_array(\Request::route()->getName(), ['contact_us']) ? 'color-active' : '' }}">
