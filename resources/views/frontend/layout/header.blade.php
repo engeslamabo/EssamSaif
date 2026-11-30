@@ -42,7 +42,48 @@
     @if(app()->getLocale()=='ar')
         <link rel="stylesheet" href="{{my_asset('frontend/style_ar/')}}/style_ar.css">
     @endif
+    <style>
+        @media (max-width: 991px) {
+    /* إخفاء السهم التلقائي الذي يضيفه القالب بجانب عناصر القائمة في الموبايل */
+    .nav-bar .nav-bar-links .level-1 .item-level-1 .link-level-1::after,
+    .nav-bar .nav-bar-links .level-1 .item-level-1 .link-level-1::before,
+    .nav-bar .nav-bar-links .level-1 .item-level-1::after,
+    .nav-bar .nav-bar-links .level-1 .item-level-1::before {
+        display: none !important;
+        content: none !important;
+    }
 
+    /* ضبط تنسيق زر تغيير اللغة في قائمة الموبايل */
+    .nav-bar .nav-bar-links .level-1 .item-level-1 .lang-switcher-btn {
+        display: inline-flex !important;
+        width: auto !important;
+        margin: 10px 15px;
+        padding: 7px 18px !important;
+    }
+}
+    .lang-switcher-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #1a2234;
+        color: #d4af37 !important;
+        border: 1px solid rgba(181, 148, 91, 0.55);
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: all 0.25s ease;
+    }
+    .lang-switcher-btn:hover {
+        background: #b5945b;
+        color: #ffffff !important;
+        border-color: #b5945b;
+    }
+    .lang-switcher-btn i {
+        font-size: 13px;
+    }
+</style>
 </head>
 <!-- header -->
 <body>
@@ -69,7 +110,15 @@
                         {{$settings['phone']}}
                     </li>
                 </ul>
-                <ul class="website-icon-social">
+                
+                @php
+                    $isAr = app()->getLocale() == 'ar';
+                    $targetLocale = $isAr ? 'en' : 'ar';
+                    $targetLabel = $isAr ? 'English' : 'العربية';
+                    $switchUrl = \Mcamara\LaravelLocalization\Facades\LaravelLocalization::getLocalizedURL($targetLocale, null, [], true);
+                @endphp
+
+                <ul class="website-icon-social d-flex align-items-center" style="gap: 10px;">
                     @if(isset($settings['facebook']))
                         <li><a href="{{$settings['facebook']}}"><i class="fab fa-facebook-f"></i></a></li>
                     @endif
@@ -80,11 +129,17 @@
                         <li><a href="{{$settings['youtube']}}"><i class="fab fa-youtube"></i></a></li>
                     @endif
                     @if(isset($settings['instgram']))
-                        <li><a href="{{$settings['instgram']}}"><i class="fab fa-instgram"></i></a></li>
+                        <li><a href="{{$settings['instgram']}}"><i class="fab fa-instagram"></i></a></li>
                     @endif
                     @if(isset($settings['twitter']))
-                        <li><a href="{{$settings['twitter']}}"><i class="fab fa-youtube"></i></a></li>
+                        <li><a href="{{$settings['twitter']}}"><i class="fab fa-twitter"></i></a></li>
                     @endif
+                    <li>
+                        <a href="{{ $switchUrl }}" class="lang-switcher-btn" hreflang="{{ $targetLocale }}">
+                            <i class="fas fa-globe"></i>
+                            <span>{{ $targetLabel }}</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -131,7 +186,12 @@
                                 {{ __('front.contact_us') }}
                             </a>
                         </li>
-                        <li></li>
+                        <li class="item-level-1 d-lg-none mt-2">
+                            <a href="{{ $switchUrl }}" class="lang-switcher-btn" hreflang="{{ $targetLocale }}">
+                                <i class="fas fa-globe"></i>
+                                <span>{{ $targetLabel }}</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>

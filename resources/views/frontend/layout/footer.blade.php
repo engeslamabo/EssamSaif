@@ -9,8 +9,10 @@
         <div class="row">
             <div class="col-sm-12 col-md-6 col-lg-3">
                 <div class="logo">
-                    <img class="img-fluid" src="{{my_asset('frontend/')}}/assets/images/logo1.png" alt="{{$settings['name']}} Logo">
-                    <p>{{$settings['short_description']}}</p>
+                    <a href="{{ route('home') }}">
+                        <img class="img-fluid" src="{{ my_asset('frontend/') }}/assets/images/logo1.png" alt="{{ $settings['name'] }} Logo">
+                    </a>
+                    <p>{{ $settings['short_description'] }}</p>
                 </div>
             </div>
             <div class="col-sm-6 col-md-6 col-lg-2">
@@ -18,10 +20,11 @@
                     <h4>{{ __('front.quick_links') }}</h4>
                 </div>
                 <ul class="links">
-                    <li><a href='/bio'>{{ __('front.about') }}</a></li>
-                    <li><a href='/solutions/44'>{{ __('front.why_choose_us') }}</a></li>
-                    <li><a href='{{ route('all_blog') }}'>{{ __('front.blog') }}</a></li>
-                    <li><a href='{{ route('contact_us') }}'>{{ __('front.contact_us') }}</a></li>
+                    <li><a href="{{ route('home') }}">{{ __('front.home') }}</a></li>
+                    <li><a href="{{ route('bio') }}">{{ __('front.bio') }}</a></li>
+                    <li><a href="{{ route('solutions', [44, 'Why-Choose-Us']) }}">{{ __('front.why_choose_us') }}</a></li>
+                    <li><a href="{{ route('all_blog') }}">{{ __('front.blog') }}</a></li>
+                    <li><a href="{{ route('contact_us') }}">{{ __('front.contact_us') }}</a></li>
                 </ul>
             </div>
             <div class="col-sm-6 col-md-6 col-lg-2">
@@ -29,10 +32,10 @@
                     <h4>{{ __('front.other_links') }}</h4>
                 </div>
                 <ul class="links">
-                    <li><a href='/solutions/2/Services'>{{ __('front.Services') }}</a></li>
-                    <li><a href="#">{{ __('front.case') }}</a></li>
-                    <li><a href='#'>{{ __('front.clients') }}</a></li>
-                    <li><a href='#'>{{ __('front.Carrer') }}</a></li>
+                    <li><a href="{{ route('solutions', [2, 'Services']) }}">{{ __('front.Services') }}</a></li>
+                    <li><a href="{{ route('industries') }}">{{ __('front.industries') }}</a></li>
+                    <li><a href="{{ route('case_studies') }}">{{ __('front.case') }}</a></li>
+                    <li><a href="{{ route('all_jobs') }}">{{ __('front.Carrer') }}</a></li>
                 </ul>
             </div>
             <div class="col-sm-12 col-md-6 col-lg-2">
@@ -40,17 +43,17 @@
                     <h4>{{ __('front.keep_touch') }}</h4>
                 </div>
                 <ul class="icon">
-                    @if(isset($settings['facebook']))
-                        <li><a href="{{$settings['facebook']}}"><i class="fab fa-facebook-f"></i></a></li>
+                    @if(!empty($settings['facebook']))
+                        <li><a href="{{ $settings['facebook'] }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
                     @endif
-                    @if(isset($settings['linkein']))
-                        <li><a href="{{$settings['linkein']}}"><i class="fab fa-linkedin-in"></i></a></li>
+                    @if(!empty($settings['linkein']))
+                        <li><a href="{{ $settings['linkein'] }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
                     @endif
-                    @if(isset($settings['youtube']))
-                        <li><a href="{{$settings['youtube']}}"><i class="fab fa-youtube"></i></a></li>
+                    @if(!empty($settings['youtube']))
+                        <li><a href="{{ $settings['youtube'] }}" target="_blank"><i class="fab fa-youtube"></i></a></li>
                     @endif
-                    @if(isset($settings['instgram']))
-                        <li><a href="{{$settings['instgram']}}"><i class="fab fa-instagram"></i></a></li>
+                    @if(!empty($settings['instgram']))
+                        <li><a href="{{ $settings['instgram'] }}" target="_blank"><i class="fab fa-instagram"></i></a></li>
                     @endif
                 </ul>
             </div>
